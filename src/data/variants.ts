@@ -48,6 +48,14 @@ export const VARIANTS: Record<string, Variant[]> = {
   hollow: [plank],
   // Séance D : sans saut (genou, bruit), on garde le geste au ralenti.
   'squat-jump': [{ ex: 'bw-squat', reps: '8-10', tempo: '3-0-1' }],
+  'split-jump': [{ ex: 'lunge', level: 0, reps: '8 / jambe', tempo: '2-0-1' }],
+  'sl-hop': [{ ex: 'calf-floor', reps: '20-25', tempo: '1-0-1' }],
+  'pistol-box': [{ ex: 'box-squat', reps: '12-15', tempo: '3-1-1' }, { ex: 'bw-squat', reps: '15-20', tempo: '3-1-1' }],
+  'broad-jump': [{ ex: 'glute-bridge', reps: '15-20', tempo: '1-1-1' }],
+  skater: [{ ex: 'lunge', level: 0, reps: '8 / jambe', tempo: '2-0-1' }],
+  'kb-jump': [{ ex: 'bw-squat', reps: '10', tempo: '3-0-1' }],
+  'kb-swing': [{ ex: 'glute-bridge', reps: '15-20', tempo: '1-1-1' }],
+  nordic: [{ ex: 'leg-curl', reps: '10-15', tempo: '2-1-1' }, { ex: 'ham-bridge', reps: '10-12', tempo: '2-1-1' }],
   pogo: [{ ex: 'calf-floor', reps: '20-25', tempo: '1-0-1' }],
   'tib-raise': [{ ex: 'calf-floor', reps: '20-25', tempo: '1-0-1' }],
   'ham-bridge': [{ ex: 'glute-bridge', reps: '15-20', tempo: '2-1-1' }],
@@ -63,6 +71,6 @@ export const VARIANTS: Record<string, Variant[]> = {
 }
 
 /** Exercices à écarter quand il faut faire peu de bruit. */
-export const NOISY = new Set(['march', 'squat-jump', 'pogo'])
+export const NOISY = new Set(['march', 'squat-jump', 'pogo', 'broad-jump', 'skater', 'split-jump', 'sl-hop', 'kb-jump'])
 /** Exercices à écarter quand la place manque (corps allongé de tout son long, avec un meuble). */
 export const ROOMY = new Set(['pushup-decline', 'inchworm'])

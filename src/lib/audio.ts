@@ -81,13 +81,20 @@ export function say(text: string) {
 // ───────────── Écran allumé ─────────────
 let lock: WakeLockSentinel | undefined
 let wanted = false
+let asking = false
 
 export async function keepAwake(on: boolean) {
   wanted = on && useStore.getState().settings.wakeLock
   try {
-    if (wanted && !lock && 'wakeLock' in navigator) {
-      lock = await navigator.wakeLock.request('screen')
-      lock.addEventListener('release', () => { lock = undefined })
+    if (wanted && !lock && !asking && 'wakeLock' in navigator) {
+      asking = true
+      lock = await navigator.wakeLock.request('screen').finally(() => { asking = false })
+      lock.addEventListener('release', () => {
+        lock = undefined
+        // Relâché par le système alors que l'appli est affichée (iOS le fait parfois) : on redemande.
+        if (wanted && document.visibilityState === 'visible') setTimeout(() => { if (wanted) void keepAwake(true) }, 1000)
+      })
+      if (!wanted) { await lock.release(); lock = undefined }
     } else if (!wanted && lock) {
       await lock.release()
       lock = undefined
@@ -96,6 +103,11 @@ export async function keepAwake(on: boolean) {
     /* refusé (batterie faible, etc.) */
   }
 }
+
+// Chaque toucher pendant une séance revérifie que l'écran reste allumé (certaines demandes exigent un geste).
+const touchAwake = () => { if (wanted && !lock) void keepAwake(true) }
+window.addEventListener('pointerup', touchAwake)
+window.addEventListener('touchend', touchAwake)
 
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible') return

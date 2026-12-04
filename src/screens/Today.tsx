@@ -151,7 +151,7 @@ export default function Today({ onStart, onOpenSession, onOpenWorkout, onSetting
             </div>
             {legWarning(plan.session, d, s.overrides) && <div className="badge warn" style={{ height: 'auto', padding: 8 }}>⚠️ Jambes deux jours de suite : allège ou décale si tu peux.</div>}
             {JUMPS_IN(plan.session) && noJumpsReason(week, recentKnee(s.runs, s.basket, d)) && (
-              <div className="small muted">🦵 {noJumpsReason(week, recentKnee(s.runs, s.basket, d))} Squats lents et mollets au sol à la place.</div>
+              <div className="small muted">🦵 {noJumpsReason(week, recentKnee(s.runs, s.basket, d))} Des exercices sans saut les remplacent.</div>
             )}
             {(
               <>

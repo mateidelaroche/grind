@@ -93,7 +93,7 @@ export function Stepper({ value, onChange, min = 0, max = 999, step = 1, format 
   )
 }
 
-const EQUIP: Record<Equip, string> = { elastique: '', sac: '🎒 Sac', lit: '🛏️ Lit', porte: '🚪 Porte', mur: '🧱 Mur', livres: '📚 Livres' }
+const EQUIP: Record<Equip, string> = { elastique: '', sac: '🎒 Sac', lit: '🛏️ Lit', porte: '🚪 Porte', mur: '🧱 Mur', livres: '📚 Livres', kettlebell: '🔔 Kettlebell 6 kg' }
 
 export function GearChips({ gear }: { gear: Gear }) {
   const items: ReactNode[] = []
@@ -111,7 +111,7 @@ export function GearChips({ gear }: { gear: Gear }) {
   return <div className="row wrap" style={{ gap: 6 }}>{items}</div>
 }
 
-const EQUIP_SHORT: Record<Equip, string> = { elastique: '', sac: 'sac', lit: 'lit', porte: 'porte', mur: 'mur', livres: 'livres' }
+const EQUIP_SHORT: Record<Equip, string> = { elastique: '', sac: 'sac', lit: 'lit', porte: 'porte', mur: 'mur', livres: 'livres', kettlebell: 'kettlebell' }
 
 /** Matériel en une ligne : pastilles des élastiques puis le reste, pour un coup d'œil. */
 export function GearLine({ gear }: { gear: Gear }) {

@@ -1,7 +1,7 @@
 import { EXERCISES } from '../data/exercises'
 import { gearAnim } from '../anim/anims'
 import { kneeOf, RUN_DAYS } from '../data/running'
-import { LEG_SESSIONS, SESSIONS } from '../data/sessions'
+import { JUMPS, LEG_SESSIONS, SESSIONS } from '../data/sessions'
 import { VIDEOS, type VideoRef } from '../data/videos'
 import type { Band, BasketLog, Block, DayPlan, Equip, Item, ItemEdit, Level, RunLog, Sac, SessionId, Swap, Workout } from '../types'
 
@@ -79,7 +79,7 @@ export function dayPlan(date: string, overrides: Record<string, string>): DayPla
 }
 
 /** Exercices avec sauts : remplacés quand le genou gêne ou en semaine allégée. */
-export const JUMPS = ['squat-jump', 'pogo']
+export { JUMPS }
 /** Note de genou au-delà de laquelle on ne saute pas. */
 export const KNEE_JUMPS = 2
 /** Pire note de genou des 2 derniers jours (sorties, ancien basket). */

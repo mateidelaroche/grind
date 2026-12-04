@@ -67,59 +67,66 @@ const B: Session = {
   ],
 }
 
-/** Jambes 1 : surtout l'avant des cuisses (fentes, squats), plus les abdos. */
+/** Jambes 1 : détente verticale et appuis d'abord (frais), puis force sur une jambe, plus les abdos. */
 const C: Session = {
   id: 'C',
   name: 'Séance C',
-  subtitle: 'Jambes · Cuisses + abdos',
+  subtitle: 'Jambes · Détente + force',
   kind: 'muscu',
   warmup: 'genoux',
   cooldown: 'jambes',
   duration: '~55 min',
-  expressDuration: '~30 min',
+  expressDuration: '~35 min',
   blocks: [
-    { id: 'A', rest: 90, express: true, restPause: true, items: [
-      { ex: 'lunge', sets: 4, reps: '8-12 / jambe', tempo: '3-0-1', level: 0, minLevelFromWeek: { 4: 1 } },
+    { id: 'P', rest: 75, express: true, items: [
+      { ex: 'squat-jump', sets: 4, reps: '4', note: 'Dehors. Chaque saut à fond, 3-4 s entre deux sauts' },
+      { ex: 'split-jump', sets: 3, reps: '4 / jambe' },
+      { ex: 'sl-hop', sets: 3, reps: '3 / jambe', note: 'Tiens chaque réception 2 s' },
     ] },
-    { id: 'B', rest: 75, restPause: true, items: [
-      { ex: 'box-squat', sets: 4, reps: '12-15', tempo: '3-1-1', level: 1 },
-      { ex: 'calf', sets: 3, reps: '15-20 / jambe', tempo: '2-1-1', level: 0 },
+    { id: 'A', rest: 120, express: true, restPause: true, items: [
+      { ex: 'lunge', sets: 4, reps: '6-10 / jambe', tempo: '2-0-1', level: 1, note: 'Remonte le plus vite possible. Trop facile ? Ajoute la kettlebell contre la poitrine' },
     ] },
-    { id: 'C', rest: 60, items: [
-      { ex: 'wall-sit', sets: 3, duration: 40, durationLabel: '40-60 s' },
-      { ex: 'tib-raise', sets: 3, reps: '15-20', tempo: '1-1-2' },
+    { id: 'B', rest: 90, items: [
+      { ex: 'pistol-box', sets: 3, reps: '5-8 / jambe', tempo: '3-0-1', level: 0 },
+      { ex: 'calf', sets: 3, reps: '10-15 / jambe', tempo: '2-0-1', level: 1, note: 'Monte d’un coup, descends lentement' },
+    ] },
+    { id: 'C', rest: 45, items: [
+      { ex: 'tib-raise', sets: 2, reps: '15-20', tempo: '1-1-2' },
     ] },
     { id: 'E', rest: 45, express: true, items: [
-      { ex: 'hollow', sets: 4, duration: 20, durationLabel: '20-30 s', level: 0 },
+      { ex: 'hollow', sets: 3, duration: 20, durationLabel: '20-30 s', level: 0 },
       { ex: 'crunch-sac', sets: 3, reps: '12-15', tempo: '2-1-1', level: 1 },
       { ex: 'dead-bug', sets: 3, reps: '8-10 / côté' },
     ] },
   ],
 }
 
-/** Jambes 2 : sauts doux pour l'explosivité, puis l'arrière des jambes et les fessiers. */
+/** Jambes 2 : poussée horizontale et changements de direction (frais), puissance au kettlebell, puis l'arrière des jambes. */
 const D: Session = {
   id: 'D',
   name: 'Séance D',
-  subtitle: 'Jambes · Arrière + sauts + abdos',
+  subtitle: 'Jambes · Puissance + arrière',
   kind: 'muscu',
   warmup: 'genoux',
   cooldown: 'jambes',
-  duration: '~50 min',
+  duration: '~55 min',
   expressDuration: '~35 min',
   blocks: [
-    { id: 'S', rest: 90, express: true, items: [
-      { ex: 'squat-jump', sets: 2, reps: '5', note: 'Réception silencieuse, arrêt complet entre les sauts' },
+    { id: 'S', rest: 75, express: true, items: [
       { ex: 'pogo', sets: 2, duration: 20, durationLabel: '20 s' },
+      { ex: 'broad-jump', sets: 4, reps: '3', note: 'Dehors. Retour en marchant entre deux sauts' },
+      { ex: 'skater', sets: 3, reps: '4 / côté', note: 'Le plus loin possible, réception tenue 1 s' },
     ] },
-    { id: 'A', rest: 120, express: true, restPause: true, items: [
-      { ex: 'rdl', sets: 4, reps: '12-15', tempo: '3-0-1', level: 2 },
-      { ex: 'hip-thrust', sets: 4, reps: '10-15', tempo: '2-1-1', level: 1, note: '2 s serré en haut' },
+    { id: 'K', rest: 75, express: true, items: [
+      { ex: 'kb-jump', sets: 3, reps: '5' },
+      { ex: 'kb-swing', sets: 4, reps: '15', note: 'Le plus vite possible, coup de hanches sec' },
+    ] },
+    { id: 'A', rest: 120, restPause: true, items: [
+      { ex: 'nordic', sets: 3, reps: '3-6', tempo: '4-0-1' },
+      { ex: 'rdl', sets: 3, reps: '10-12', tempo: '3-0-1', level: 2 },
     ] },
     { id: 'B', rest: 75, items: [
-      { ex: 'leg-curl', sets: 3, reps: '10-15', tempo: '2-1-1', level: 0 },
-      { ex: 'ham-bridge', sets: 3, reps: '10-12', tempo: '2-1-1' },
-      { ex: 'calf', sets: 3, reps: '12-15 / jambe', tempo: '2-1-1', level: 1 },
+      { ex: 'hip-thrust', sets: 3, reps: '8-12', tempo: '1-2-2', level: 1, note: 'Monte d’un coup, 2 s serré en haut' },
     ] },
     { id: 'E', rest: 45, express: true, items: [
       { ex: 'leg-raise', sets: 3, reps: '10-15', tempo: '2-0-1', level: 1 },
@@ -277,6 +284,8 @@ const MATIN: Session = {
 export const SESSIONS: Record<SessionId, Session> = { A, B, C, D, E, GENOUX, BONUS, WARMUP, COOLDOWN, COOLDOWN_J, MATIN }
 export const MAIN_SESSIONS: SessionId[] = ['A', 'B', 'C', 'D', 'E']
 /** Séance avec des sauts (remplacés si le genou gêne). */
-export const JUMPS_IN = (sid: SessionId) => SESSIONS[sid].blocks.some((b) => b.items.some((it) => it.ex === 'squat-jump' || it.ex === 'pogo'))
+/** Exercices avec sauts : retirés en semaine allégée ou quand le genou se plaint. */
+export const JUMPS = ['squat-jump', 'pogo', 'broad-jump', 'skater', 'split-jump', 'sl-hop', 'kb-jump']
+export const JUMPS_IN = (sid: SessionId) => SESSIONS[sid].blocks.some((b) => b.items.some((it) => JUMPS.includes(it.ex)))
 /** Séances jambes : jamais deux jours de suite. */
 export const LEG_SESSIONS: SessionId[] = ['C', 'D']

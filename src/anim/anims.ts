@@ -503,6 +503,97 @@ const squatJump: AnimDef = {
   dur: [0.5, 0.25, 0.3, 0.8], hold: [0.6, 0.05, 0.05, 1.2],
 }
 
+// Saut vertical avec kettlebell : même saut, mains collées à la poitrine.
+const KB_HOLD: Pick<Pose, 'aN' | 'aF'> = { aN: { ik: { j: 'chest', o: [14, 6] } }, aF: { ik: { j: 'chest', o: [14, 8] } } }
+const kbJump: AnimDef = { ...squatJump, keys: squatJump.keys.map((k) => ({ ...k, ...KB_HOLD })) }
+
+// Saut en longueur : chargement bras en arrière, envol vers l'avant, réception tenue, retour en marchant.
+const broadJump: AnimDef = {
+  keys: [
+    stand(80, { aN: { a: [92, 92] }, aF: { a: [94, 94] } }),
+    stand(80, { p: [70, 96], t: -55, aN: { a: [130, 115] }, aF: { a: [133, 118] }, lN: { ik: [83, FL] }, lF: { ik: [79, FL] } }),
+    stand(110, { p: [108, 72], t: -72, aN: { a: [-35, -45] }, aF: { a: [-31, -41] }, lN: { ik: [126, FL - 26] }, lF: { ik: [122, FL - 24] }, fN: 15, fF: 15 }),
+    stand(132, { p: [122, 98], t: -55, aN: { a: [15, 15] }, aF: { a: [19, 19] }, lN: { ik: [135, FL] }, lF: { ik: [131, FL] } }),
+    stand(132, { aN: { a: [92, 92] }, aF: { a: [94, 94] } }),
+  ],
+  dur: [0.5, 0.25, 0.3, 0.6, 1.2], hold: [0.5, 0.05, 0.05, 1.2, 0.3],
+}
+
+// Bonds latéraux, vus de face : réception sur une jambe, l'autre croisée derrière.
+const skaterPose = (dir: 1 | -1): Pose => dir === 1
+  ? stand(132, { p: [128, 80], t: -82, lN: { ik: [133, FL] }, lF: { ik: [114, FL - 10] }, aN: { a: [70, 80] }, aF: { a: [112, 102] } })
+  : stand(68, { p: [72, 80], t: -98, lF: { ik: [67, FL] }, lN: { ik: [86, FL - 10] }, aF: { a: [110, 100] }, aN: { a: [68, 78] } })
+const skaterAir = stand(100, { p: [100, 62], lN: { ik: [104, FL - 12] }, lF: { ik: [96, FL - 12] }, aN: { a: [90, 90] }, aF: { a: [90, 90] } })
+const skater: AnimDef = {
+  view: 'front',
+  keys: [skaterPose(1), skaterAir, skaterPose(-1), skaterAir],
+  dur: [0.3, 0.3, 0.3, 0.3], hold: [0.8, 0, 0.8, 0],
+}
+
+// Fentes sautées : fente, envol, on inverse les jambes en l'air.
+const splitLow = (nFront: boolean): Pose => stand(90, {
+  p: [88, 108], t: -84,
+  lN: nFront ? { ik: [114, FL] } : { ik: [52, 146] }, fN: nFront ? 0 : 115,
+  lF: nFront ? { ik: [52, 146] } : { ik: [114, FL] }, fF: nFront ? 115 : 0,
+  aN: nFront ? { a: [130, 110] } : { a: [30, 10] }, aF: nFront ? { a: [30, 10] } : { a: [130, 110] },
+})
+const splitAir = stand(90, { p: [88, 76], t: -88, lN: { ik: [100, FL - 22] }, lF: { ik: [74, FL - 20] }, aN: { a: [85, 85] }, aF: { a: [95, 95] } })
+const splitJump: AnimDef = {
+  keys: [splitLow(true), splitAir, splitLow(false), splitAir],
+  dur: [0.3, 0.3, 0.3, 0.3], hold: [0.5, 0, 0.5, 0],
+}
+
+// Saut sur une jambe : l'autre pied ne touche jamais le sol, réception tenue.
+const HOP_FREE: Limb = { a: [108, -155] }
+const slHop: AnimDef = {
+  keys: [
+    stand(80, { lN: { ik: [83, FL] }, lF: HOP_FREE, fF: 60, aN: { a: [92, 92] }, aF: { a: [94, 94] } }),
+    stand(80, { p: [72, 92], t: -62, lN: { ik: [83, FL] }, lF: HOP_FREE, fF: 60, aN: { a: [125, 110] }, aF: { a: [128, 112] } }),
+    stand(104, { p: [102, 70], t: -78, lN: { ik: [110, FL - 18] }, lF: HOP_FREE, fN: 20, fF: 60, aN: { a: [-30, -40] }, aF: { a: [-26, -36] } }),
+    stand(120, { p: [114, 94], t: -62, lN: { ik: [123, FL] }, lF: HOP_FREE, fF: 60, aN: { a: [20, 20] }, aF: { a: [24, 24] } }),
+  ],
+  dur: [0.45, 0.25, 0.3, 1.1], hold: [0.4, 0.05, 0.05, 1.4],
+}
+
+// Swing : bascule des hanches, la kettlebell passe entre les cuisses puis monte à hauteur de poitrine.
+const kbSwing: AnimDef = {
+  keys: [
+    stand(100, { p: [88, 80], t: -18, h: -10, aN: { a: [118, 118] }, aF: { a: [120, 120] }, lN: { ik: [104, FL] }, lF: { ik: [100, FL] } }),
+    stand(100, { aN: { a: [2, 2] }, aF: { a: [4, 4] } }),
+  ],
+  dur: [0.45, 0.5], hold: [0.05, 0.1],
+}
+
+// Nordic : corps droit des genoux à la tête, bascule lente vers l'avant, talons bloqués sous le lit.
+const nordicPose = (deg: number): Pose => {
+  const r = ((90 + deg) * Math.PI) / 180
+  const knee: V = [100, FLOOR - 3]
+  return {
+    p: [knee[0] - L.th * Math.cos(r), knee[1] - L.th * Math.sin(r)], t: -90 + deg, h: -90 + deg * 0.8,
+    lN: { a: [90 + deg, 180] }, lF: { a: [91 + deg, 181] }, fN: 180, fF: 180,
+    aN: deg > 30 ? { a: [60, 40] } : { ik: { j: 'chest', o: [10, 6] } },
+    aF: deg > 30 ? { a: [62, 42] } : { ik: { j: 'chest', o: [10, 8] } },
+  }
+}
+const nordic: AnimDef = {
+  ecc: 0,
+  scene: [{ k: 'bed', x: 16, w: 54 }],
+  keys: [nordicPose(0), nordicPose(55)],
+  dur: [3.0, 1.2], hold: [0.3, 0.4],
+}
+
+// Squat sur une jambe jusqu'au lit : l'autre jambe tendue devant.
+const pistolBox: AnimDef = {
+  ecc: 0,
+  scene: [{ k: 'bed', x: 10, w: 56 }],
+  marks: [{ h: [38, bedTop], note: 'lit', z: -30 }],
+  keys: [
+    stand(98, { lN: { ik: [101, FL] }, lF: { a: [60, 60] }, fF: 0, aN: { a: [10, 10] }, aF: { a: [12, 12] } }),
+    stand(98, { p: [70, 108], t: -58, lN: { ik: [101, FL] }, lF: { a: [-8, -8] }, fF: -60, aN: { a: [0, 0] }, aF: { a: [2, 2] } }),
+  ],
+  dur: [1.8, 0.8], hold: [0.3, 0.4],
+}
+
 // Pogo : jambes presque tendues, rebonds sur l'avant des pieds.
 const pogo: AnimDef = {
   keys: [
@@ -662,6 +753,7 @@ export const ANIMS: Record<string, AnimDef> = {
   'crunch-band': crunchBand, plank, 'leg-raise': legRaise, 'side-plank': sidePlank, 'dead-bug': deadBug, hollow, 'crunch-sac': crunchFloor, bicycle,
   march, 'arm-circles': armCircles, 'cat-cow': catCow, 'scap-pushup': scapPushup, inchworm,
   'glute-bridge': gluteBridge, 'ham-bridge': hamBridge, clamshell, tke, 'tib-raise': tibRaise, 'wall-sit': wallSit, 'bw-squat': bwSquat, 'squat-jump': squatJump, pogo,
+  'kb-jump': kbJump, 'broad-jump': broadJump, skater, 'split-jump': splitJump, 'sl-hop': slHop, 'kb-swing': kbSwing, nordic, 'pistol-box': pistolBox,
   'shadow-box': shadowBox, 'step-jack': stepJack, climber,
   'st-pecs': stPecs, 'st-child': stChild, 'st-quad': stQuad, 'st-hams': stHams, 'st-hip': stHip,
   'st-knees': stKnees, 'st-fig4': stFig4, 'st-squat': stSquat, 'st-calf': stCalf, 'st-fold': stFold, 'st-side': stSide, 'st-cross': stCross,

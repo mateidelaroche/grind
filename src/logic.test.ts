@@ -209,7 +209,7 @@ describe('semaine sans basket', () => {
     expect(noJumpsReason(7, 0)).toBeDefined()
     const opts = { week: 4, express: false, levels: {}, edits: {}, timeTargets: {} }
     const { swaps } = autoSwaps('D', opts, { levels: {}, unavailable: [], noJumps: true }, {})
-    expect(Object.values(swaps).map((l) => l[0].ex).sort()).toEqual(['bw-squat', 'calf-floor'])
+    expect(Object.values(swaps).map((l) => l[0].ex).sort()).toEqual(['bw-squat', 'calf-floor', 'glute-bridge', 'lunge'])
     expect(autoSwaps('D', opts, { levels: {}, unavailable: [] }, {}).swaps).toEqual({})
   })
 })

@@ -1,7 +1,7 @@
 export type Band = 'L' | 'M' | 'F'
 export type Sac = 'léger' | 'moyen' | 'lourd'
 export type Anchor = 'bas' | 'milieu' | 'haut'
-export type Equip = 'elastique' | 'sac' | 'lit' | 'porte' | 'mur' | 'livres'
+export type Equip = 'elastique' | 'sac' | 'lit' | 'porte' | 'mur' | 'livres' | 'kettlebell'
 
 export interface Level {
   label: string
