@@ -204,7 +204,7 @@ export function SaveRunRoute({ run }: { run: RunLog }) {
 }
 
 // ───────────── Réglages ─────────────
-const ORS_SIGNUP = 'https://openrouteservice.org/dev/#/signup'
+const ORS_SIGNUP = 'https://account.heigit.org/'
 
 export function RouteSettings() {
   const routing = useStore((s) => s.routing)

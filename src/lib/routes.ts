@@ -130,7 +130,8 @@ export const BACK_ON = 25
 
 // ───────────── OpenRouteService ─────────────
 
-const ORS = 'https://api.openrouteservice.org/v2/directions/foot-walking/geojson'
+// Ancienne adresse api.openrouteservice.org fermée le 24/11/2026 : même service et même clé sur api.heigit.org.
+const ORS = 'https://api.heigit.org/openrouteservice/v2/directions/foot-walking/geojson'
 /** Parcs et chemins calmes : pondérations « vert » et « calme » au maximum. */
 const WEIGHTINGS = { green: { factor: 1 }, quiet: { factor: 1 } }
 
@@ -147,7 +148,7 @@ async function ors(key: string, body: Record<string, unknown>): Promise<RunRoute
   if (res.status === 400) res = await call({ ...body, elevation: true })
   if (res.status === 401 || res.status === 403) throw new Error('Clé OpenRouteService refusée : vérifie-la dans Réglages.')
   if (res.status === 429) throw new Error('Trop de demandes d’affilée : réessaie dans une minute.')
-  if (!res.ok) throw new Error('Impossible de calculer le parcours (réseau ou service indisponible).')
+  if (!res.ok) throw new Error(`Impossible de calculer le parcours (erreur ${res.status} du service).`)
   const f = ((await res.json()) as { features?: OrsFeature[] }).features?.[0]
   if (!f) throw new Error('Aucun parcours trouvé ici.')
   const coords = f.geometry.coordinates.map((p) => round5([p[1], p[0]]))
